@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/Hero.astro";
+import Section from "../../components/Section.astro";
+
+export async function getStaticPaths() {
+    const programs = await getCollection("programs");
+    return programs.map((program) => ({
+        params: { slug: program.slug },
+        props: { program },
+    }));
+}
+
+const { program } = Astro.props;
+const { Content } = await program.render();
+---
+
+<Layout title={program.data.title}>
+    <Hero title={program.data.title} subtitle={program.data.subtitle} />
+
+    <Section background="white">
+        <div class="content-wrapper">
+            <div class="prose">
+                <Content />
+            </div>
+            <div class="action-area">
+                <a href="/programs" class="btn-outline">Back to Programs</a>
+            </div>
+        </div>
+    </Section>
+</Layout>
+
+<style>
+    .content-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .prose {
+        line-height: 1.8;
+        font-size: 1.1rem;
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .prose :global(h3) {
+        color: var(--color-deep-blue);
+        margin-top: var(--spacing-lg);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .prose :global(ul) {
+        margin-bottom: var(--spacing-md);
+        padding-left: var(--spacing-lg);
+    }
+
+    .prose :global(li) {
+        margin-bottom: var(--spacing-sm);
+    }
+</style>

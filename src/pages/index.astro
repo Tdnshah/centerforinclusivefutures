@@ -1,0 +1,149 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+---
+
+<Layout title="Home">
+	<Hero
+		title="Global Impact Through Fellowships, Representation, and Peacebuilding"
+		subtitle="Fostering community harmony, social inclusion, and minority rights through dialogue and advocacy."
+		primaryAction={{ text: "Our Programs", href: "/programs" }}
+	/>
+
+	<Section background="white">
+		<div class="intro-grid">
+			<div class="intro-text">
+				<h2 class="text-gold">Centre for Inclusive Futures</h2>
+				<p>
+					We are dedicated to promoting peacebuilding, social
+					inclusion, and minority rights. Through fellowships,
+					training, and advocacy, we empower communities and
+					individuals to create a more inclusive society.
+				</p>
+				<a href="/about" class="btn-outline">Learn More About Us</a>
+			</div>
+			<div class="intro-stats">
+				<div class="stat-card">
+					<span class="stat-number">8+</span>
+					<span class="stat-label">Years of Experience</span>
+				</div>
+				<div class="stat-card">
+					<span class="stat-number">7+</span>
+					<span class="stat-label">Major Projects Led</span>
+				</div>
+				<div class="stat-card">
+					<span class="stat-number">150+</span>
+					<span class="stat-label">Civil Society Actors</span>
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="sand">
+		<h2 class="text-center">Key Areas of Work</h2>
+		<div class="features-grid">
+			<div class="feature-card">
+				<h3>Peacebuilding</h3>
+				<p>
+					Facilitated interfaith dialogues across West Bengal, Jammu
+					and Kashmir, and Ladakh, fostering community harmony.
+				</p>
+			</div>
+			<div class="feature-card">
+				<h3>Trainings</h3>
+				<p>
+					Delivered trainings on trauma-sensitive journalism and
+					faith-based ecopreneurship for global organizations.
+				</p>
+			</div>
+			<div class="feature-card">
+				<h3>Advocacy</h3>
+				<p>
+					Produced documentaries and digital campaigns to promote
+					minority rights and social inclusion.
+				</p>
+			</div>
+			<div class="feature-card">
+				<h3>Partnerships</h3>
+				<p>
+					Developed multi-stakeholder collaborations for NGOs and
+					educational institutions across India.
+				</p>
+			</div>
+		</div>
+	</Section>
+</Layout>
+
+<style>
+	.intro-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--spacing-xl);
+		align-items: center;
+	}
+
+	.intro-text p {
+		font-size: 1.1rem;
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.intro-stats {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--spacing-md);
+	}
+
+	.stat-card {
+		background-color: var(--color-sand);
+		padding: var(--spacing-lg);
+		text-align: center;
+		border-radius: 8px;
+	}
+
+	.stat-number {
+		display: block;
+		font-family: var(--font-serif);
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: var(--color-deep-blue);
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.stat-label {
+		font-size: 0.9rem;
+		color: var(--color-text-dark);
+		text-transform: uppercase;
+		letter-spacing: 1px;
+	}
+
+	.features-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: var(--spacing-lg);
+		margin-top: var(--spacing-xl);
+	}
+
+	.feature-card {
+		background-color: var(--color-white);
+		padding: var(--spacing-lg);
+		border-radius: 8px;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+		transition: transform var(--transition-fast);
+	}
+
+	.feature-card:hover {
+		transform: translateY(-5px);
+	}
+
+	.feature-card h3 {
+		color: var(--color-deep-blue);
+		margin-bottom: var(--spacing-sm);
+	}
+
+	@media (max-width: 768px) {
+		.intro-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

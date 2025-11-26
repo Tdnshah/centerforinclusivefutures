@@ -1,0 +1,56 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/Hero.astro";
+import Section from "../../components/Section.astro";
+
+export async function getStaticPaths() {
+    const people = await getCollection("people");
+    return people.map((person) => ({
+        params: { slug: person.slug },
+        props: { person },
+    }));
+}
+
+const { person } = Astro.props;
+const { Content } = await person.render();
+---
+
+<Layout title={person.data.name}>
+    <Hero title={person.data.name} subtitle={person.data.role} />
+
+    <Section background="white">
+        <div class="content-wrapper">
+            <div class="prose">
+                <Content />
+            </div>
+        </div>
+    </Section>
+</Layout>
+
+<style>
+    .content-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .prose {
+        line-height: 1.8;
+        font-size: 1.1rem;
+    }
+
+    .prose :global(h3) {
+        color: var(--color-deep-blue);
+        margin-top: var(--spacing-lg);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .prose :global(ul) {
+        margin-bottom: var(--spacing-md);
+        padding-left: var(--spacing-lg);
+    }
+
+    .prose :global(li) {
+        margin-bottom: var(--spacing-sm);
+    }
+</style>

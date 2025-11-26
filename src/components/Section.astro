@@ -1,0 +1,34 @@
+---
+interface Props {
+    id?: string;
+    className?: string;
+    background?: "white" | "sand" | "deep-blue";
+}
+
+const { id, className = "", background = "white" } = Astro.props;
+
+const bgClass = {
+    white: "bg-white",
+    sand: "bg-sand",
+    "deep-blue": "bg-deep-blue",
+}[background];
+---
+
+<section id={id} class={`section ${bgClass} ${className}`}>
+    <div class="container">
+        <slot />
+    </div>
+</section>
+
+<style>
+    .bg-white {
+        background-color: var(--color-white);
+    }
+    .bg-sand {
+        background-color: var(--color-sand);
+    }
+    .bg-deep-blue {
+        background-color: var(--color-deep-blue);
+        color: var(--color-white);
+    }
+</style>

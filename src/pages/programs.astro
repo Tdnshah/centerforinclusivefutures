@@ -1,0 +1,163 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+
+const programs = await getCollection("programs");
+const fellowships = programs
+    .filter((p) => p.data.category === "Fellowship")
+    .sort((a, b) => a.data.order - b.data.order);
+const courses = programs
+    .filter((p) => p.data.category === "Certificate Course")
+    .sort((a, b) => a.data.order - b.data.order);
+const projects = programs
+    .filter((p) => p.data.category === "Project")
+    .sort((a, b) => a.data.order - b.data.order);
+const pastInitiatives = programs
+    .filter((p) => p.data.category === "Past Initiative")
+    .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Programs">
+    <Hero
+        title="Our Programs"
+        subtitle="Empowering changemakers through education, fellowships, and community initiatives."
+    />
+
+    {
+        fellowships.length > 0 && (
+            <Section background="white">
+                <h2 class="text-gold">Fellowships</h2>
+                <div class="grid-1">
+                    {fellowships.map((program) => (
+                        <div class="program-card">
+                            <h3>{program.data.title}</h3>
+                            <p>{program.data.subtitle}</p>
+                            <a
+                                href={`/programs/${program.slug}`}
+                                class="btn-text"
+                            >
+                                Read More &rarr;
+                            </a>
+                        </div>
+                    ))}
+                </div>
+            </Section>
+        )
+    }
+
+    {
+        courses.length > 0 && (
+            <Section background="sand">
+                <h2 class="text-gold">Certificate Courses</h2>
+                <div class="grid-2">
+                    {courses.map((program) => (
+                        <div class="card">
+                            <h3>{program.data.title}</h3>
+                            <p>{program.data.subtitle}</p>
+                            <a
+                                href={`/programs/${program.slug}`}
+                                class="btn-text"
+                            >
+                                Read More &rarr;
+                            </a>
+                        </div>
+                    ))}
+                </div>
+            </Section>
+        )
+    }
+
+    {
+        projects.length > 0 && (
+            <Section background="white">
+                <h2 class="text-gold">Projects</h2>
+                <div class="projects-list">
+                    {projects.map((program) => (
+                        <div class="project-item">
+                            <h3>{program.data.title}</h3>
+                            <p>{program.data.subtitle}</p>
+                            <a
+                                href={`/programs/${program.slug}`}
+                                class="btn-text"
+                            >
+                                Read More &rarr;
+                            </a>
+                        </div>
+                    ))}
+                </div>
+            </Section>
+        )
+    }
+
+    {
+        pastInitiatives.length > 0 && (
+            <Section background="sand">
+                <h2 class="text-gold">Past Initiatives</h2>
+                <div class="grid-2">
+                    {pastInitiatives.map((program) => (
+                        <div class="card">
+                            <h3>{program.data.title}</h3>
+                            <p>{program.data.subtitle}</p>
+                            <a
+                                href={`/programs/${program.slug}`}
+                                class="btn-text"
+                            >
+                                Read More &rarr;
+                            </a>
+                        </div>
+                    ))}
+                </div>
+            </Section>
+        )
+    }
+</Layout>
+
+<style>
+    .grid-1 {
+        display: grid;
+        gap: var(--spacing-lg);
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-xl);
+    }
+
+    .card,
+    .program-card {
+        background-color: var(--color-white);
+        padding: var(--spacing-xl);
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .projects-list {
+        display: grid;
+        gap: var(--spacing-md);
+    }
+
+    .project-item {
+        padding: var(--spacing-md);
+        border-bottom: 1px solid #eee;
+    }
+
+    .project-item:last-child {
+        border-bottom: none;
+    }
+
+    .project-item h3 {
+        font-size: 1.2rem;
+        color: var(--color-deep-blue);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .btn-text {
+        color: var(--color-deep-blue);
+        font-weight: 600;
+        margin-top: var(--spacing-sm);
+        display: inline-block;
+    }
+</style>

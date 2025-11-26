@@ -1,0 +1,133 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+
+const people = await getCollection("people");
+const boardMembers = people
+    .filter((p) => p.data.category === "Board of Directors")
+    .sort((a, b) => a.data.order - b.data.order);
+const advisors = people
+    .filter((p) => p.data.category === "Board of Advisors")
+    .sort((a, b) => a.data.order - b.data.order);
+const team = people
+    .filter((p) => p.data.category === "Team")
+    .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Our People">
+    <Hero
+        title="Our People"
+        subtitle="The dedicated team and advisors driving our mission forward."
+    />
+
+    {
+        boardMembers.length > 0 && (
+            <Section background="white">
+                <h2 class="text-center text-gold">Board of Directors</h2>
+                <div class="people-grid">
+                    {boardMembers.map((person) => (
+                        <a
+                            href={`/people/${person.slug}`}
+                            class="person-card-link"
+                        >
+                            <div class="person-card">
+                                <div class="avatar-placeholder" />
+                                <h3>{person.data.name}</h3>
+                                <p class="role">{person.data.role}</p>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </Section>
+        )
+    }
+
+    {
+        advisors.length > 0 && (
+            <Section background="sand">
+                <h2 class="text-center text-gold">Board of Advisors</h2>
+                <div class="people-grid">
+                    {advisors.map((person) => (
+                        <a
+                            href={`/people/${person.slug}`}
+                            class="person-card-link"
+                        >
+                            <div class="person-card">
+                                <div class="avatar-placeholder" />
+                                <h3>{person.data.name}</h3>
+                                <p class="role">{person.data.role}</p>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </Section>
+        )
+    }
+
+    {
+        team.length > 0 && (
+            <Section background="white">
+                <h2 class="text-center text-gold">Our Team</h2>
+                <div class="people-grid">
+                    {team.map((person) => (
+                        <a
+                            href={`/people/${person.slug}`}
+                            class="person-card-link"
+                        >
+                            <div class="person-card">
+                                <div class="avatar-placeholder" />
+                                <h3>{person.data.name}</h3>
+                                <p class="role">{person.data.role}</p>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </Section>
+        )
+    }
+</Layout>
+
+<style>
+    .people-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--spacing-xl);
+        margin-top: var(--spacing-lg);
+    }
+
+    .person-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .person-card {
+        text-align: center;
+        transition: transform var(--transition-fast);
+        padding: var(--spacing-md);
+        border-radius: 8px;
+    }
+
+    .person-card:hover {
+        transform: translateY(-5px);
+        background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    .avatar-placeholder {
+        width: 150px;
+        height: 150px;
+        background-color: #ddd;
+        border-radius: 50%;
+        margin: 0 auto var(--spacing-md);
+    }
+
+    .role {
+        color: var(--color-gold);
+        font-weight: 600;
+        margin-bottom: var(--spacing-sm);
+        text-transform: uppercase;
+        font-size: 0.9rem;
+    }
+</style>

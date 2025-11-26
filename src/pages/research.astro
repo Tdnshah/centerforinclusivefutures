@@ -1,0 +1,78 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+---
+
+<Layout title="Research">
+    <Hero
+        title="Research & Publications"
+        subtitle="Contributing to the global discourse on peace, inclusion, and policy."
+    />
+
+    <Section background="white">
+        <h2 class="text-gold">Publications</h2>
+        <div class="publication-list">
+            <div class="pub-item">
+                <div class="pub-content">
+                    <h3>Dialogue for Women's Agency</h3>
+                    <p class="pub-meta">Co-Author | Book</p>
+                    <p>
+                        A collection of 28 stories highlighting the journeys of
+                        women as faith actors from the Indian subcontinent. The
+                        book traces a rich legacy from ancient India to the
+                        present, showcasing diverse voices and perspectives.
+                    </p>
+                </div>
+            </div>
+            <div class="pub-item">
+                <div class="pub-content">
+                    <h3>Peace Journalist Features</h3>
+                    <p class="pub-meta">Articles</p>
+                    <p>
+                        Two notable articles featured in Peace Journalist, along
+                        with other contributions focusing on conflict reporting
+                        and peacebuilding narratives.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </Section>
+
+    <Section background="sand">
+        <h2 class="text-gold">Conferences & Seminars</h2>
+        <p>
+            Our team regularly participates in and organizes conferences to
+            disseminate research findings and engage with stakeholders. (Content
+            to be updated)
+        </p>
+    </Section>
+</Layout>
+
+<style>
+    .publication-list {
+        display: grid;
+        gap: var(--spacing-lg);
+    }
+
+    .pub-item {
+        display: flex;
+        gap: var(--spacing-lg);
+        background-color: var(--color-sand);
+        padding: var(--spacing-lg);
+        border-radius: 8px;
+    }
+
+    .pub-content h3 {
+        color: var(--color-deep-blue);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .pub-meta {
+        font-weight: 600;
+        color: var(--color-accent);
+        margin-bottom: var(--spacing-sm);
+        text-transform: uppercase;
+        font-size: 0.9rem;
+    }
+</style>

@@ -1,0 +1,90 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+---
+
+<Layout title="About Us">
+    <Hero
+        title="About Us"
+        subtitle="Our journey, vision, and mission for a more inclusive future."
+    />
+
+    <Section background="white">
+        <div class="content-block">
+            <h2 class="text-gold">Origin Story</h2>
+            <p>
+                The political transition on August 5, 2019, in Jammu and Kashmir
+                marked an unprecedented phase in Indian history. During this
+                period of uncertainty and transformation, the opportunity arose
+                to co-create a youth-led think tank aiming to bridge dialogue
+                between local youth and stakeholders.
+            </p>
+            <p>
+                This initiative began as the Jammu and Kashmir Policy Institute,
+                where we actively advised on policy matters and facilitated
+                constructive platforms to inform and influence policy
+                imperatives. This proactive work was vital in catalyzing youth
+                engagement and shaping the region's future.
+            </p>
+            <p>
+                Evolving from these roots, the Centre for Inclusive Futures now
+                expands this mission globally, focusing on peacebuilding, social
+                inclusion, and minority rights across borders.
+            </p>
+        </div>
+    </Section>
+
+    <Section background="sand">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Our Vision</h3>
+                <p>
+                    To create a world where every individual, regardless of
+                    their background, faith, or identity, has the agency and
+                    opportunity to contribute to a peaceful and inclusive
+                    society.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>
+                    To foster community harmony through interfaith dialogue,
+                    empower marginalized voices through advocacy and training,
+                    and build sustainable peace through multi-stakeholder
+                    partnerships and research-driven policy recommendations.
+                </p>
+            </div>
+        </div>
+    </Section>
+</Layout>
+
+<style>
+    .content-block {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .content-block p {
+        font-size: 1.1rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-xl);
+    }
+
+    .card {
+        background-color: var(--color-white);
+        padding: var(--spacing-xl);
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h3 {
+        color: var(--color-deep-blue);
+        margin-bottom: var(--spacing-md);
+    }
+</style>
