@@ -1,12 +1,16 @@
 :root {
   /* Colors */
-  --color-deep-blue: #0A192F;
-  --color-gold: #D4AF37;
+  --color-deep-blue: #1a2b3e; /* Navy */
+  --color-accent: #523f5a; /* Deep Purple */
+  --color-tertiary: #404c1f; /* Deep Green */
+  
+  --color-gold: #D4AF37; /* Keeping Gold for accents */
   --color-sand: #F4F1EA;
   --color-white: #FFFFFF;
-  --color-text-dark: #333333;
+  --color-bg-light: #F4F1EA; /* Added missing variable */
+  
+  --color-text-dark: #1a2b3e; /* Using Navy for dark text for consistency */
   --color-text-light: #F4F1EA;
-  --color-accent: #C5A028;
 
   /* Typography */
   --font-serif: 'Playfair Display', serif;
@@ -25,7 +29,9 @@
 }
 
 /* Reset & Base Styles */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -39,7 +45,12 @@ html {
   line-height: 1.6;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-serif);
   font-weight: 700;
   line-height: 1.2;
@@ -68,6 +79,10 @@ a {
   transition: color var(--transition-fast);
 }
 
+a:hover {
+  color: var(--color-accent);
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -84,7 +99,8 @@ img {
 .btn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  background-color: var(--color-deep-blue);
+  background-color: var(--color-accent);
+  /* Burgundy */
   color: var(--color-white);
   font-weight: 600;
   border-radius: 4px;
@@ -92,18 +108,19 @@ img {
 }
 
 .btn:hover {
-  background-color: var(--color-accent);
+  background-color: var(--color-tertiary);
+  /* Rust */
   transform: translateY(-2px);
 }
 
 .btn-outline {
   background-color: transparent;
-  border: 2px solid var(--color-deep-blue);
-  color: var(--color-deep-blue);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
 }
 
 .btn-outline:hover {
-  background-color: var(--color-deep-blue);
+  background-color: var(--color-accent);
   color: var(--color-white);
 }
 
@@ -119,7 +136,16 @@ img {
   color: var(--color-gold);
 }
 
+.text-accent {
+  color: var(--color-accent);
+}
+
 .bg-deep-blue {
   background-color: var(--color-deep-blue);
+  color: var(--color-white);
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
   color: var(--color-white);
 }

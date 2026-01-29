@@ -1,0 +1,194 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+
+const conferences = await getCollection("conferences");
+const sortedConferences = conferences.sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<Layout title="Conferences & Seminars">
+    <Hero
+        title="Conferences & Seminars"
+        subtitle="Convening dialogues between policymakers, scholars, and civil society to shape inclusive policies."
+    />
+
+    <Section background="white">
+        <div class="content-wrapper">
+            <p class="lead-text">
+                Our Policy Dialogues Series brings together Indian and
+                international experts to discuss emerging issues and policy
+                responses related to social exclusion and inclusive development.
+            </p>
+
+            {
+                sortedConferences.length > 0 ? (
+                    <div class="conferences-grid">
+                        {sortedConferences.map((conference) => (
+                            <a
+                                href={`/conferences/${conference.slug}`}
+                                class="conference-card-link"
+                            >
+                                <div class="conference-card">
+                                    {conference.data.image && (
+                                        <div class="conference-image-wrapper">
+                                            <img
+                                                src={conference.data.image}
+                                                alt={conference.data.title}
+                                                class="conference-image"
+                                            />
+                                        </div>
+                                    )}
+                                    <div class="conference-content">
+                                        <span class="conference-type">
+                                            {conference.data.type}
+                                        </span>
+                                        <h3>{conference.data.title}</h3>
+                                        <div class="conference-meta">
+                                            <span class="meta-item">
+                                                📅{" "}
+                                                {conference.data.date.toLocaleDateString(
+                                                    "en-US",
+                                                    {
+                                                        year: "numeric",
+                                                        month: "long",
+                                                        day: "numeric",
+                                                    },
+                                                )}
+                                            </span>
+                                            {conference.data.location && (
+                                                <span class="meta-item">
+                                                    📍{" "}
+                                                    {conference.data.location}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                ) : (
+                    <div class="empty-state">
+                        <p>
+                            No conferences or seminars scheduled at this time.
+                            Check back soon!
+                        </p>
+                    </div>
+                )
+            }
+        </div>
+    </Section>
+</Layout>
+
+<style>
+    .content-wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .lead-text {
+        text-align: center;
+        font-size: 1.15rem;
+        max-width: 700px;
+        margin: 0 auto var(--spacing-xl);
+        color: #555;
+    }
+
+    .conferences-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: var(--spacing-xl);
+    }
+
+    .conference-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .conference-card {
+        background-color: var(--color-white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        transition:
+            transform var(--transition-fast),
+            box-shadow var(--transition-fast);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .conference-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .conference-image-wrapper {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        background-color: var(--color-bg-light);
+    }
+
+    .conference-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .conference-content {
+        padding: var(--spacing-lg);
+        flex: 1;
+    }
+
+    .conference-type {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background-color: var(--color-accent);
+        color: var(--color-white);
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .conference-card h3 {
+        color: var(--color-deep-blue);
+        margin-bottom: var(--spacing-md);
+        font-size: 1.3rem;
+    }
+
+    .conference-meta {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: var(--spacing-xxl) var(--spacing-lg);
+        color: #999;
+    }
+
+    @media (max-width: 768px) {
+        .conferences-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

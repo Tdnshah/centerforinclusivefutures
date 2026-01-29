@@ -22,56 +22,111 @@ const pastInitiatives = programs
 <Layout title="Programs">
     <Hero
         title="Our Programs"
-        subtitle="Empowering changemakers through education, fellowships, and community initiatives."
+        subtitle="Building capacity, fostering dialogue, and empowering the next generation of changemakers."
     />
 
-    {
-        fellowships.length > 0 && (
-            <Section background="white">
-                <h2 class="text-gold">Fellowships</h2>
-                <div class="grid-1">
-                    {fellowships.map((program) => (
-                        <div class="program-card">
-                            <h3>{program.data.title}</h3>
-                            <p>{program.data.subtitle}</p>
-                            <a
-                                href={`/programs/${program.slug}`}
-                                class="btn-text"
-                            >
-                                Read More &rarr;
-                            </a>
-                        </div>
-                    ))}
-                </div>
-            </Section>
-        )
-    }
+    <Section background="white" id="fellowship">
+        <div class="content-wrapper">
+            <h2 class="text-center text-gold">
+                Annual Social Inclusion Fellowship
+            </h2>
+            <p class="lead-text">
+                A year-long immersive program for young professionals from
+                marginalized communities, combining training, mentorship, and
+                real-world internships to build careers in civil society, public
+                policy, and social enterprise.
+            </p>
 
-    {
-        courses.length > 0 && (
-            <Section background="sand">
-                <h2 class="text-gold">Certificate Courses</h2>
-                <div class="grid-2">
-                    {courses.map((program) => (
-                        <div class="card">
-                            <h3>{program.data.title}</h3>
-                            <p>{program.data.subtitle}</p>
-                            <a
-                                href={`/programs/${program.slug}`}
-                                class="btn-text"
-                            >
-                                Read More &rarr;
-                            </a>
-                        </div>
-                    ))}
+            <div class="grid-2 features-list">
+                <div class="feature-box">
+                    <h3>🎓 Comprehensive Training</h3>
+                    <p>
+                        Curriculum covering public policy, research methods,
+                        advocacy, and leadership development.
+                    </p>
                 </div>
-            </Section>
-        )
-    }
+                <div class="feature-box">
+                    <h3>🤝 Mentorship Network</h3>
+                    <p>
+                        One-on-one guidance from experienced professionals in
+                        your field of interest.
+                    </p>
+                </div>
+                <div class="feature-box">
+                    <h3>💼 Internship Placement</h3>
+                    <p>
+                        Hands-on experience with leading civil society
+                        organizations and think tanks.
+                    </p>
+                </div>
+                <div class="feature-box">
+                    <h3>🌐 Alumni Community</h3>
+                    <p>
+                        Join a growing network of social change leaders across
+                        India.
+                    </p>
+                </div>
+            </div>
+
+            {
+                fellowships.length > 0 && (
+                    <div class="program-cards">
+                        {fellowships.map((program) => (
+                            <div class="program-card">
+                                <h3>{program.data.title}</h3>
+                                <p>{program.data.subtitle}</p>
+                                <a
+                                    href={`/programs/${program.slug}`}
+                                    class="btn-text"
+                                >
+                                    Read More &rarr;
+                                </a>
+                            </div>
+                        ))}
+                    </div>
+                )
+            }
+        </div>
+    </Section>
+
+    <Section background="sand" id="certificate-courses">
+        <div class="content-wrapper">
+            <h2 class="text-center text-gold">Certificate Courses</h2>
+            <p class="lead-text">
+                Short-term training programs designed to build essential skills
+                for careers in public policy, advocacy, and social impact. Learn
+                from experts and gain practical knowledge you can apply
+                immediately.
+            </p>
+
+            <div class="grid-2">
+                {
+                    courses.length > 0 ? (
+                        courses.map((program) => (
+                            <div class="card">
+                                <h3>{program.data.title}</h3>
+                                <p>{program.data.subtitle}</p>
+                                <a
+                                    href={`/programs/${program.slug}`}
+                                    class="btn-text"
+                                >
+                                    Read More &rarr;
+                                </a>
+                            </div>
+                        ))
+                    ) : (
+                        <p class="text-center">
+                            No courses available at this time. Check back soon!
+                        </p>
+                    )
+                }
+            </div>
+        </div>
+    </Section>
 
     {
         projects.length > 0 && (
-            <Section background="white">
+            <Section background="white" id="projects">
                 <h2 class="text-gold">Projects</h2>
                 <div class="projects-list">
                     {projects.map((program) => (
@@ -159,5 +214,39 @@ const pastInitiatives = programs
         font-weight: 600;
         margin-top: var(--spacing-sm);
         display: inline-block;
+    }
+
+    .content-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .lead-text {
+        text-align: center;
+        font-size: 1.15rem;
+        max-width: 700px;
+        margin: var(--spacing-md) auto var(--spacing-xl);
+        color: #555;
+    }
+
+    .features-list {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .feature-box {
+        background-color: rgba(255, 255, 255, 0.7);
+        padding: var(--spacing-lg);
+        border-radius: 8px;
+        border-left: 4px solid var(--color-accent);
+    }
+
+    .feature-box h3 {
+        font-size: 1.1rem;
+        margin-bottom: var(--spacing-sm);
+        color: var(--color-deep-blue);
+    }
+
+    .program-cards {
+        margin-top: var(--spacing-lg);
     }
 </style>

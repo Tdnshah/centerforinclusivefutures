@@ -7,53 +7,81 @@ import Section from "../components/Section.astro";
 <Layout title="About Us">
     <Hero
         title="About Us"
-        subtitle="Our journey, vision, and mission for a more inclusive future."
+        subtitle="Building institutional spaces to cultivate the next generation of thought leaders and changemakers."
     />
 
-    <Section background="white">
+    <Section background="white" id="origin-story">
         <div class="content-block">
-            <h2 class="text-gold">Origin Story</h2>
+            <h2 class="text-gold">Why We Exist</h2>
             <p>
-                The political transition on August 5, 2019, in Jammu and Kashmir
-                marked an unprecedented phase in Indian history. During this
-                period of uncertainty and transformation, the opportunity arose
-                to co-create a youth-led think tank aiming to bridge dialogue
-                between local youth and stakeholders.
+                India's democratic fabric continues to be tested by persistent
+                and deepening social exclusions. These exclusions—rooted in
+                caste hierarchies, religious discrimination, class inequalities,
+                gender, and sexual orientation—impede not just individual
+                dignity and rights, but also the country's broader developmental
+                goals.
             </p>
             <p>
-                This initiative began as the Jammu and Kashmir Policy Institute,
-                where we actively advised on policy matters and facilitated
-                constructive platforms to inform and influence policy
-                imperatives. This proactive work was vital in catalyzing youth
-                engagement and shaping the region's future.
+                Despite sporadic public discourse and academic work on these
+                issues, there remains a significant gap in sustained,
+                interdisciplinary, and policy-relevant research that foregrounds
+                the experiences and aspirations of marginalized communities.
+                Furthermore, there is limited support for young professionals
+                from these backgrounds to enter and thrive in sectors like civil
+                society, public policy, advocacy, and social entrepreneurship.
             </p>
             <p>
-                Evolving from these roots, the Centre for Inclusive Futures now
-                expands this mission globally, focusing on peacebuilding, social
-                inclusion, and minority rights across borders.
+                <strong>Centre for Inclusive Futures (CIF)</strong> was created to
+                fill this critical gap—to produce rigorous research on exclusion
+                while cultivating the next generation of thought leaders and changemakers
+                from marginalized communities themselves.
             </p>
         </div>
     </Section>
 
     <Section background="sand">
         <div class="grid-2">
-            <div class="card">
+            <div class="card" id="vision">
                 <h3>Our Vision</h3>
                 <p>
-                    To create a world where every individual, regardless of
-                    their background, faith, or identity, has the agency and
-                    opportunity to contribute to a peaceful and inclusive
-                    society.
+                    To build an inclusive and equitable society in India by
+                    generating knowledge, shaping public policy, and empowering
+                    marginalized voices to lead systemic change.
                 </p>
             </div>
-            <div class="card">
+            <div class="card" id="mission">
                 <h3>Our Mission</h3>
                 <p>
-                    To foster community harmony through interfaith dialogue,
-                    empower marginalized voices through advocacy and training,
-                    and build sustainable peace through multi-stakeholder
-                    partnerships and research-driven policy recommendations.
+                    To serve as a platform for high-quality research, policy
+                    dialogue, and capacity-building initiatives on social
+                    exclusion with a focus on religious minorities, Dalits,
+                    Adivasis, LGBTQIA+ communities, and other structurally
+                    disadvantaged groups.
                 </p>
+            </div>
+        </div>
+    </Section>
+
+    <Section background="white">
+        <div class="content-block">
+            <h2 class="text-center text-accent">Our Objectives</h2>
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <div class="objective-number">01</div>
+                    <h3>Research & Knowledge Production</h3>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-number">02</div>
+                    <h3>Policy Engagement & Convening</h3>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-number">03</div>
+                    <h3>Capacity Building & Mentorship</h3>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-number">04</div>
+                    <h3>Public Engagement & Awareness</h3>
+                </div>
             </div>
         </div>
     </Section>
@@ -86,5 +114,60 @@ import Section from "../components/Section.astro";
     .card h3 {
         color: var(--color-deep-blue);
         margin-bottom: var(--spacing-md);
+    }
+
+    .objectives-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--spacing-xl);
+        margin-top: var(--spacing-xl);
+    }
+
+    .objective-card {
+        background-color: var(--color-white);
+        padding: var(--spacing-lg);
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid var(--color-tertiary);
+        transition: transform var(--transition-fast);
+    }
+
+    .objective-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .objective-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--color-tertiary);
+        opacity: 0.3;
+        font-family: var(--font-serif);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .objective-card h3 {
+        color: var(--color-deep-blue);
+        font-size: 1.25rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .objective-card ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .objective-card li {
+        margin-bottom: var(--spacing-sm);
+        padding-left: 1.5rem;
+        position: relative;
+    }
+
+    .objective-card li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--color-accent);
+        font-weight: bold;
     }
 </style>

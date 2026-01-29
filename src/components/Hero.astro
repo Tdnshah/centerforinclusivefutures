@@ -29,6 +29,9 @@ const { title, subtitle, backgroundImage, primaryAction } = Astro.props;
 <style>
     .hero {
         background-color: var(--color-deep-blue);
+        background-image: url("/banner.png");
+        background-size: cover;
+        background-position: center;
         color: var(--color-white);
         padding: var(--spacing-xxl) 0;
         text-align: center;
@@ -43,10 +46,11 @@ const { title, subtitle, backgroundImage, primaryAction } = Astro.props;
         left: 0;
         right: 0;
         bottom: 0;
-        background: radial-gradient(
-            circle at center,
-            rgba(212, 175, 55, 0.1) 0%,
-            rgba(10, 25, 47, 0) 70%
+        background: linear-gradient(
+            120deg,
+            rgba(64, 76, 31, 0.92) 0%,
+            rgba(82, 63, 90, 0.88) 50%,
+            rgba(26, 43, 62, 0.92) 100%
         );
         pointer-events: none;
     }

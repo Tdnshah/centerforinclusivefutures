@@ -6,69 +6,117 @@ import Section from "../components/Section.astro";
 
 <Layout title="Home">
 	<Hero
-		title="Global Impact Through Fellowships, Representation, and Peacebuilding"
-		subtitle="Fostering community harmony, social inclusion, and minority rights through dialogue and advocacy."
-		primaryAction={{ text: "Our Programs", href: "/programs" }}
+		title="Building an Inclusive and Equitable Society"
+		subtitle="Generating knowledge, shaping public policy, and empowering marginalized voices to lead systemic change."
+		primaryAction={{ text: "Explore Our Work", href: "/programs" }}
 	/>
 
 	<Section background="white">
 		<div class="intro-grid">
 			<div class="intro-text">
-				<h2 class="text-gold">Centre for Inclusive Futures</h2>
+				<h2 class="text-accent">Bridging the Gap</h2>
 				<p>
-					We are dedicated to promoting peacebuilding, social
-					inclusion, and minority rights. Through fellowships,
-					training, and advocacy, we empower communities and
-					individuals to create a more inclusive society.
+					India’s democratic fabric is tested by persistent social
+					exclusions rooted in caste, religion, gender, and class.
+					These barriers impede individual dignity and national
+					development.
 				</p>
-				<a href="/about" class="btn-outline">Learn More About Us</a>
+				<p>
+					<strong>Centre for Inclusive Futures (CIF)</strong> exists to
+					fill the gap in sustained, policy-relevant research that foregrounds
+					the experiences of marginalized communities. We are building
+					institutional spaces to cultivate the next generation of thought
+					leaders and changemakers.
+				</p>
+				<a href="/about" class="btn-outline">Read Our Vision</a>
 			</div>
 			<div class="intro-stats">
 				<div class="stat-card">
-					<span class="stat-number">8+</span>
-					<span class="stat-label">Years of Experience</span>
+					<span class="stat-number">5</span>
+					<span class="stat-label">Research Clusters</span>
 				</div>
 				<div class="stat-card">
-					<span class="stat-number">7+</span>
-					<span class="stat-label">Major Projects Led</span>
+					<span class="stat-number">3</span>
+					<span class="stat-label">Core Objectives</span>
 				</div>
 				<div class="stat-card">
-					<span class="stat-number">150+</span>
-					<span class="stat-label">Civil Society Actors</span>
+					<span class="stat-number">1</span>
+					<span class="stat-label">Shared Vision</span>
 				</div>
 			</div>
 		</div>
 	</Section>
 
-	<Section background="sand">
-		<h2 class="text-center">Key Areas of Work</h2>
+	<Section background="accent">
+		<h2 class="text-center text-gold">Research Clusters</h2>
+		<p class="text-center text-white mb-lg">
+			Our work is organized around five thematic areas critical to
+			understanding and addressing social exclusion.
+		</p>
 		<div class="features-grid">
 			<div class="feature-card">
-				<h3>Peacebuilding</h3>
+				<h3>Religion and Citizenship</h3>
 				<p>
-					Facilitated interfaith dialogues across West Bengal, Jammu
-					and Kashmir, and Ladakh, fostering community harmony.
+					Exploring the intersections of faith, identity, and
+					belonging in a secular democracy.
 				</p>
 			</div>
 			<div class="feature-card">
-				<h3>Trainings</h3>
+				<h3>Caste and Economic Justice</h3>
 				<p>
-					Delivered trainings on trauma-sensitive journalism and
-					faith-based ecopreneurship for global organizations.
+					Analyzing structural barriers to economic mobility and
+					dignity for Dalits and marginalized castes.
 				</p>
 			</div>
 			<div class="feature-card">
-				<h3>Advocacy</h3>
+				<h3>Gender and Queer Rights</h3>
 				<p>
-					Produced documentaries and digital campaigns to promote
-					minority rights and social inclusion.
+					Advocating for the rights and inclusion of women and
+					LGBTQIA+ communities in all spheres of life.
 				</p>
 			</div>
 			<div class="feature-card">
-				<h3>Partnerships</h3>
+				<h3>Urban Inequality</h3>
 				<p>
-					Developed multi-stakeholder collaborations for NGOs and
-					educational institutions across India.
+					Investigating spatial segregation and access to resources in
+					India's rapidly growing cities.
+				</p>
+			</div>
+			<div class="feature-card">
+				<h3>Digital Inclusion</h3>
+				<p>
+					Addressing the digital divide to ensure equitable access to
+					technology and information.
+				</p>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="white">
+		<h2 class="text-center text-accent">Our Approach</h2>
+		<div class="approach-grid">
+			<div class="approach-item">
+				<div class="approach-icon">🔬</div>
+				<h3>Research and Knowledge</h3>
+				<p>
+					Producing rigorous, interdisciplinary research and policy
+					briefs to influence public discourse.
+				</p>
+			</div>
+			<div class="approach-item">
+				<div class="approach-icon">🤝</div>
+				<h3>Policy Engagement</h3>
+				<p>
+					Convening dialogues between policymakers, scholars, and
+					civil society to shape inclusive policies.
+				</p>
+			</div>
+			<div class="approach-item">
+				<div class="approach-icon">🌱</div>
+				<h3>Capacity Building</h3>
+				<p>
+					Mentoring the next generation of leaders through
+					fellowships, workshops, and training.
 				</p>
 			</div>
 		</div>
@@ -106,7 +154,7 @@ import Section from "../components/Section.astro";
 		font-family: var(--font-serif);
 		font-size: 2.5rem;
 		font-weight: 700;
-		color: var(--color-deep-blue);
+		color: var(--color-accent);
 		margin-bottom: var(--spacing-sm);
 	}
 
@@ -125,20 +173,54 @@ import Section from "../components/Section.astro";
 	}
 
 	.feature-card {
-		background-color: var(--color-white);
+		background-color: rgba(255, 255, 255, 0.1);
+		backdrop-filter: blur(10px);
 		padding: var(--spacing-lg);
 		border-radius: 8px;
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+		border: 1px solid rgba(255, 255, 255, 0.1);
 		transition: transform var(--transition-fast);
+		color: var(--color-white);
 	}
 
 	.feature-card:hover {
 		transform: translateY(-5px);
+		background-color: rgba(255, 255, 255, 0.15);
 	}
 
 	.feature-card h3 {
+		color: var(--color-gold);
+		margin-bottom: var(--spacing-sm);
+		font-size: 1.25rem;
+	}
+
+	.approach-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: var(--spacing-xl);
+		margin-top: var(--spacing-xl);
+	}
+
+	.approach-item {
+		text-align: center;
+		padding: var(--spacing-lg);
+	}
+
+	.approach-icon {
+		font-size: 3rem;
+		margin-bottom: var(--spacing-md);
+	}
+
+	.approach-item h3 {
 		color: var(--color-deep-blue);
 		margin-bottom: var(--spacing-sm);
+	}
+
+	.mb-lg {
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.text-white {
+		color: var(--color-white);
 	}
 
 	@media (max-width: 768px) {

@@ -4,14 +4,77 @@
 
 <header class="header">
   <div class="container header-container">
-    <a href="/" class="logo"> Centre for Inclusive Futures </a>
+    <a href="/" class="logo-link">
+      <img
+        src="/logo.png"
+        alt="Centre for Inclusive Futures"
+        class="logo-img"
+      />
+      <span class="site-name">Centre for Inclusive Futures</span>
+    </a>
     <nav class="nav">
       <ul class="nav-list">
         <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/about" class="nav-link">About Us</a></li>
-        <li><a href="/people" class="nav-link">Our People</a></li>
-        <li><a href="/programs" class="nav-link">Programs</a></li>
-        <li><a href="/research" class="nav-link">Research</a></li>
+        <li class="dropdown">
+          <a href="/about" class="nav-link dropdown-toggle">About Us</a>
+          <ul class="dropdown-menu">
+            <li><a href="/about#origin-story">Origin Story</a></li>
+            <li><a href="/about#vision">Vision</a></li>
+            <li><a href="/about#mission">Mission</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="/people" class="nav-link dropdown-toggle">Our People</a>
+          <ul class="dropdown-menu">
+            <li><a href="/people#board-of-directors">Board of Directors</a></li>
+            <li><a href="/people#board-of-advisors">Board of Advisors</a></li>
+            <li><a href="/people#team">Team</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="/programs" class="nav-link dropdown-toggle">Programs</a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="/programs#fellowship">Social Inclusion Fellowship</a>
+            </li>
+            <li>
+              <a href="/programs#certificate-courses">Certificate Courses</a>
+            </li>
+            <li class="dropdown-nested">
+              <a href="#" class="has-submenu">Projects →</a>
+              <ul class="dropdown-submenu">
+                <li>
+                  <a href="/programs/religion-and-citizenship"
+                    >Religion and Citizenship</a
+                  >
+                </li>
+                <li>
+                  <a href="/programs/caste-and-economic-justice"
+                    >Caste and Economic Justice</a
+                  >
+                </li>
+                <li>
+                  <a href="/programs/gender-and-queer-rights"
+                    >Gender and Queer Rights</a
+                  >
+                </li>
+                <li>
+                  <a href="/programs/urban-inequality">Urban Inequality</a>
+                </li>
+                <li>
+                  <a href="/programs/digital-inclusion">Digital Inclusion</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="/research" class="nav-link dropdown-toggle">Research</a>
+          <ul class="dropdown-menu">
+            <li><a href="/research#publications">Publications</a></li>
+            <li><a href="/conferences">Conferences/Seminars</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
     <button class="mobile-menu-btn" aria-label="Toggle Menu" id="menu-toggle">
@@ -20,127 +83,278 @@
       <span class="bar"></span>
     </button>
   </div>
-</header>
 
-<script>
-  const menuToggle = document.getElementById("menu-toggle");
-  const nav = document.querySelector(".nav");
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const nav = document.querySelector(".nav");
 
-  if (menuToggle && nav) {
-    menuToggle.addEventListener("click", () => {
-      nav.classList.toggle("active");
-      menuToggle.classList.toggle("active");
-    });
-  }
-</script>
-
-<style>
-  .header {
-    background-color: var(--color-white);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    padding: 1rem 0;
-  }
-
-  .header-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .logo {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-deep-blue);
-  }
-
-  .nav-list {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .nav-link {
-    font-weight: 500;
-    color: var(--color-text-dark);
-    position: relative;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -4px;
-    left: 0;
-    background-color: var(--color-gold);
-    transition: width var(--transition-fast);
-  }
-
-  .nav-link:hover::after {
-    width: 100%;
-  }
-
-  .mobile-menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    flex-direction: column;
-    gap: 4px;
-    z-index: 1001;
-  }
-
-  .bar {
-    width: 25px;
-    height: 2px;
-    background-color: var(--color-deep-blue);
-    transition: all 0.3s ease;
-  }
-
-  /* Mobile Menu Styles */
-  @media (max-width: 768px) {
-    .nav {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      width: 70%;
-      height: 100vh;
-      background-color: var(--color-white);
-      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
-      padding: 5rem 2rem;
-      transition: right 0.3s ease;
+    if (menuToggle && nav) {
+      menuToggle.addEventListener("click", () => {
+        nav.classList.toggle("active");
+        menuToggle.classList.toggle("active");
+      });
     }
 
-    .nav.active {
-      right: 0;
+    // Mobile dropdown toggle
+    const dropdowns = document.querySelectorAll(".dropdown");
+    dropdowns.forEach((dropdown) => {
+      const link = dropdown.querySelector(".dropdown-toggle");
+      if (link) {
+        link.addEventListener("click", (e) => {
+          if (window.innerWidth <= 768) {
+            e.preventDefault();
+            dropdown.classList.toggle("active");
+          }
+        });
+      }
+    });
+  </script>
+
+  <style>
+    .header {
+      background-color: var(--color-white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0.5rem 0;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-img {
+      height: 80px; /* larger logo */
+      width: auto;
+    }
+
+    .site-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--color-text-dark);
     }
 
     .nav-list {
-      flex-direction: column;
-      gap: 1.5rem;
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: var(--color-text-dark);
+      position: relative;
+      padding: 0.5rem 0;
+      display: block;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--color-tertiary);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown Styles */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: var(--color-white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      min-width: 220px;
+      border-radius: 4px;
+      padding: 0.5rem 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      list-style: none;
+      z-index: 1001;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 0.75rem 1.5rem;
+      color: var(--color-text-dark);
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: var(--color-bg-light);
+      color: var(--color-deep-blue);
+    }
+
+    /* Nested dropdown (3rd level) */
+    .dropdown-nested {
+      position: relative;
+    }
+
+    .has-submenu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dropdown-submenu {
+      position: absolute;
+      left: 100%;
+      top: 0;
+      background-color: var(--color-white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      min-width: 220px;
+      border-radius: 4px;
+      padding: 0.5rem 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(10px);
+      transition: all 0.3s ease;
+      list-style: none;
+      z-index: 1002;
+    }
+
+    .dropdown-nested:hover .dropdown-submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .dropdown-submenu li a {
+      display: block;
+      padding: 0.75rem 1.5rem;
+      color: var(--color-text-dark);
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+
+    .dropdown-submenu li a:hover {
+      background-color: var(--color-bg-light);
+      color: var(--color-deep-blue);
     }
 
     .mobile-menu-btn {
-      display: flex;
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      z-index: 1001;
     }
 
-    /* Hamburger Animation */
-    .mobile-menu-btn.active .bar:nth-child(1) {
-      transform: rotate(45deg) translate(5px, 5px);
+    .bar {
+      width: 25px;
+      height: 2px;
+      background-color: var(--color-deep-blue);
+      transition: all 0.3s ease;
     }
 
-    .mobile-menu-btn.active .bar:nth-child(2) {
-      opacity: 0;
-    }
+    /* Mobile Menu Styles */
+    @media (max-width: 768px) {
+      .nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background-color: var(--color-white);
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        padding: 5rem 2rem;
+        transition: right 0.3s ease;
+        overflow-y: auto;
+      }
 
-    .mobile-menu-btn.active .bar:nth-child(3) {
-      transform: rotate(-45deg) translate(5px, -5px);
+      .nav.active {
+        right: 0;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        gap: 0;
+        align-items: flex-start;
+      }
+
+      .nav-list > li {
+        width: 100%;
+        border-bottom: 1px solid var(--color-bg-light);
+      }
+
+      .nav-link {
+        padding: 1rem 0;
+        width: 100%;
+      }
+
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        padding-left: 1rem;
+        background-color: var(--color-bg-light);
+      }
+
+      .dropdown.active .dropdown-menu {
+        display: block;
+      }
+
+      .dropdown-toggle::after {
+        content: "+";
+        float: right;
+        font-weight: bold;
+      }
+
+      .dropdown.active .dropdown-toggle::after {
+        content: "-";
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      /* Hamburger Animation */
+      .mobile-menu-btn.active .bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .mobile-menu-btn.active .bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .mobile-menu-btn.active .bar:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
     }
-  }
-</style>
+  </style>
+</header>

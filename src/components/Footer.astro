@@ -2,7 +2,7 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="footer bg-deep-blue">
+<footer class="footer">
     <div class="container footer-container">
         <div class="footer-col">
             <h3 class="footer-logo">Centre for Inclusive Futures</h3>
@@ -29,16 +29,13 @@ const currentYear = new Date().getFullYear();
     <div class="container copyright">
         <p>
             &copy; {currentYear} Centre for Inclusive Futures. All rights reserved.
-            Proudly Designed & Hosted on <a
-                href="https://thehigglers.com"
-                target="_blank">The Higglers Company</a
-            >
         </p>
     </div>
 </footer>
 
 <style>
     .footer {
+        background-color: var(--color-tertiary);
         padding: var(--spacing-xl) 0 var(--spacing-md);
         color: var(--color-white);
     }
